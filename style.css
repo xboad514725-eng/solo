@@ -237,7 +237,7 @@ html[lang="ar"] .foot-col h4{letter-spacing:0; text-transform:none; font-size:13
   display:flex; flex-direction:column; background:var(--sand); box-shadow:-20px 0 60px -30px rgba(0,0,0,.6);
   transform:translateX(100%); transition:transform .42s var(--spring)}
 html[dir="rtl"] .drawer{transform:translateX(-100%)}
-.drawer.open{transform:translateX(0)}
+.drawer.open,html[dir="rtl"] .drawer.open{transform:translateX(0)}
 .drawer-head{display:flex; align-items:center; justify-content:space-between; padding:16px 16px 12px;
   border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:19px}
