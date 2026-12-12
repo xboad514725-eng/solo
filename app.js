@@ -305,6 +305,8 @@
     }
     if (cartStep === "done") return;
 
+    var hasWa = String(CONFIG.whatsapp || "").replace(/[^0-9]/g, "").length > 0;
+
     foot.innerHTML = progressHTML() + totalsHTML() +
       '<form class="form" id="co" novalidate>' +
         '<div class="form-grid">' +
@@ -319,9 +321,12 @@
         '<div class="field"><label for="f-addr">' + t("co.address") + '</label><input id="f-addr" name="address" autocomplete="street-address" placeholder="' + t("co.addressPh") + '" required></div>' +
         '<div class="field"><label for="f-note">' + t("co.note") + '</label><input id="f-note" name="note" placeholder="' + t("co.notePh") + '"></div>' +
         '<p class="hint" id="coErr" hidden></p>' +
-        '<button class="btn wa block" type="button" id="waBtn">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>' + t("co.send") + "</button>" +
-        '<button class="btn ghost block" type="button" id="copyBtn">' + t("co.copy") + "</button>" +
+        (hasWa
+          ? '<button class="btn wa block" type="button" id="waBtn">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>' + t("co.send") + "</button>" +
+            '<button class="btn ghost block" type="button" id="copyBtn">' + t("co.copy") + "</button>"
+          : '<p class="order-note" id="noWa">' + t("co.noNumber") + "</p>" +
+            '<button class="btn block" type="button" id="copyBtn">' + t("co.copyCta") + "</button>") +
         '<p class="order-note"><button class="rm" type="button" data-step="items">' + t("cart.back") + "</button></p>" +
       "</form>";
 
